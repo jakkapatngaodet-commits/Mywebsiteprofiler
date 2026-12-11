@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GUNNERS NATION - Arsenal Fan Hub & Analytics</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gunner: {
+                            red: '#800020',      /* Deep Burgundy Red */
+                            crimson: '#9E0027',  /* Bright Crimson Highlight */
+                            gold: '#D4AF37',     /* Classic Arsenal Gold */
+                            goldDark: '#AA820A',
+                            navy: '#0C2340',     /* Deep Navy Accent */
+                            navyLight: '#16355D',
+                            lightBg: '#F8F9FA',
+                            cardBg: '#FFFFFF',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Kanit', 'sans-serif'],
+                        display: ['Teko', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 15px rgba(212, 175, 55, 0.3)',
+                        'red-glow': '0 0 20px rgba(128, 0, 32, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0C2340;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #800020;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+        
+        .bg-pattern {
+            background-image: radial-gradient(rgba(212, 175, 55, 0.1) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-gunner-lightBg text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- ================= 1. HEADER / NAVIGATION BAR ================= -->
+    <header class="sticky top-0 z-40 bg-gunner-navy text-white shadow-xl border-b border-gunner-gold/30 backdrop-blur-md bg-opacity-95">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo & Brand -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 bg-gunner-red rounded-full flex items-center justify-center border-2 border-gunner-gold shadow-gold-glow group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-shield-halved text-gunner-gold text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-display tracking-wider text-3xl font-bold bg-gradient-to-r from-white via-gunner-gold to-white bg-clip-text text-transparent">
+                            GUNNERS NATION
+                        </span>
+                        <span class="block text-[10px] text-gunner-gold tracking-widest uppercase -mt-2">North London Is Red</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-1">
+                    <a href="#hero" class="px-4 py-2 rounded-lg text-sm font-medium hover:text-gunner-gold hover:bg-white/5 transition-all">หน้าแรก</a>
+                    <a href="#news" class="px-4 py-2 rounded-lg text-sm font-medium hover:text-gunner-gold hover:bg-white/5 transition-all">ข่าวสาร</a>
+                    <a href="#matches" class="px-4 py-2 rounded-lg text-sm font-medium hover:text-gunner-gold hover:bg-white/5 transition-all">ตารางแข่งขัน</a>
+                    <a href="#squad" class="px-4 py-2 rounded-lg text-sm font-medium hover:text-gunner-gold hover:bg-white/5 transition-all">ทีม/ผู้เล่น</a>
+                    <a href="#stats" class="px-4 py-2 rounded-lg text-sm font-medium hover:text-gunner-gold hover:bg-white/5 transition-all">สถิติ & บทวิเคราะห์</a>
+                    <a href="#developer" class="px-4 py-2 rounded-lg text-sm font-medium text-gunner-gold hover:text-white hover:bg-gunner-red transition-all border border-gunner-gold/40">ผู้พัฒนา</a>
+                </nav>
+
+                <!-- Quick Action Button -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="#developer" class="px-5 py-2.5 rounded-full text-sm font-semibold text-gunner-navy bg-gradient-to-r from-gunner-gold to-yellow-200 hover:from-yellow-200 hover:to-gunner-gold shadow-md hover:shadow-gold-glow transition-all transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-envelope mr-1.5"></i> ติดต่อทีมงาน
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="flex lg:hidden">
+                    <button id="mobile-menu-btn" type="button" class="p-2 rounded-md text-slate-300 hover:text-white hover:bg-gunner-navyLight focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-gunner-navy border-t border-gunner-gold/20 px-4 pt-2 pb-6 space-y-1">
+            <a href="#hero" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-gunner-red">หน้าแรก</a>
+            <a href="#news" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-slate-200 hover:bg-gunner-red">ข่าวสาร & ไฮไลท์</a>
+            <a href="#matches" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-slate-200 hover:bg-gunner-red">ตารางแข่งขัน</a>
+            <a href="#squad" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-slate-200 hover:bg-gunner-red">รายชื่อผู้เล่น</a>
+            <a href="#stats" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-slate-200 hover:bg-gunner-red">สถิติ & บทวิเคราะห์</a>
+            <a href="#developer" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gunner-gold hover:bg-gunner-red">เกี่ยวกับผู้พัฒนา</a>
+        </div>
+    </header>
+
+
+    <!-- ================= 2. HERO SECTION ================= -->
+    <section id="hero" class="relative bg-gradient-to-br from-gunner-navy via-slate-900 to-gunner-red text-white py-20 lg:py-28 overflow-hidden">
+        <!-- Background Overlay Decorative Elements -->
+        <div class="absolute inset-0 bg-pattern opacity-30"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-gunner-red/40 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-10 w-80 h-80 bg-gunner-gold/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gunner-gold/20 border border-gunner-gold/40 text-gunner-gold text-xs sm:text-sm font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-gunner-gold animate-ping"></span>
+                        MATCHDAY HIGHLIGHTS & INSIGHTS
+                    </div>
+                    <h1 class="text-4xl sm:text-6xl font-bold tracking-tight leading-tight">
+                        สัมผัสจิตวิญญาณ <br>
+                        <span class="bg-gradient-to-r from-gunner-gold via-yellow-200 to-white bg-clip-text text-transparent">ปืนใหญ่ อาร์เซนอล</span>
+                    </h1>
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 font-light leading-relaxed">
+                        ศูนย์รวมข้อมูลข่าวสาร วิเคราะห์เจาะลึกนัดสำคัญ ผลการแข่งขันสด และสถิติผู้เล่นแบบเรียลไทม์ สำหรับแฟนบอลปืนใหญ่ตัวจริงทั่วโลก
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4 justify-center lg:justify-start pt-4">
+                        <a href="#matches" class="px-7 py-3.5 rounded-lg bg-gunner-red hover:bg-gunner-crimson border border-gunner-gold/50 text-white font-semibold text-base shadow-lg hover:shadow-red-glow transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-calendar-days text-gunner-gold"></i> เช็คตารางแข่ง
+                        </a>
+                        <a href="#news" class="px-7 py-3.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-base transition-all backdrop-blur-sm">
+                            <i class="fa-solid fa-newspaper text-slate-300 mr-1"></i> อ่านข่าวล่าสุด
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Featured Match Countdown / Quick Match Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-gunner-navy/80 border border-gunner-gold/40 rounded-2xl p-6 sm:p-8 backdrop-blur-md shadow-2xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-gunner-gold text-gunner-navy text-xs font-bold px-4 py-1 rounded-bl-lg uppercase tracking-wider">
+                            Matchday Highlight
+                        </div>
+                        
+                        <div class="text-center mb-6">
+                            <span class="text-xs text-gunner-gold tracking-widest uppercase font-semibold">พรีเมียร์ลีก อังกฤษ</span>
+                            <h3 class="text-xl font-bold text-white mt-1">ศึกบิ๊กแมตช์สัปดาห์นี้</h3>
+                            <p class="text-xs text-slate-400 mt-1"><i class="fa-regular fa-clock mr-1"></i>อาทิตย์นี้ 22:30 น. (เอมิเรตส์ สเตเดียม)</p>
+                        </div>
+
+                        <!-- Matchup Display -->
+                        <div class="flex items-center justify-between gap-4 py-4 border-y border-white/10">
+                            <!-- Team A: Arsenal -->
+                            <div class="text-center flex-1">
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto bg-gunner-red/30 rounded-full p-2 border-2 border-gunner-gold/80 flex items-center justify-center">
+                                    <i class="fa-solid fa-shield-halved text-gunner-gold text-3xl sm:text-4xl"></i>
+                                </div>
+                                <h4 class="font-bold text-sm sm:text-base text-white mt-2">อาร์เซนอล</h4>
+                                <span class="text-xs text-emerald-400 font-medium">เจ้าบ้าน</span>
+                            </div>
+
+                            <!-- VS Divider -->
+                            <div class="text-center">
+                                <span class="text-2xl sm:text-3xl font-display font-bold text-gunner-gold italic">VS</span>
+                                <div class="text-[10px] text-slate-400 mt-1">EMIRATES</div>
+                            </div>
+
+                            <!-- Team B: Chelsea -->
+                            <div class="text-center flex-1">
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto bg-blue-900/40 rounded-full p-2 border-2 border-blue-400/50 flex items-center justify-center">
+                                    <i class="fa-solid fa-shield text-blue-400 text-3xl sm:text-4xl"></i>
+                                </div>
+                                <h4 class="font-bold text-sm sm:text-base text-white mt-2">เชลซี</h4>
+                                <span class="text-xs text-slate-400 font-medium">ทีมเยือน</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-2 text-center">
+                            <button onclick="openMatchDetailsModal()" class="w-full py-3 rounded-lg bg-gradient-to-r from-gunner-gold to-amber-500 hover:from-amber-500 hover:to-gunner-gold text-gunner-navy font-bold text-sm transition-all shadow-md">
+                                ดูบทวิเคราะห์ก่อนเกม <i class="fa-solid fa-circle-chevron-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= 3. SECTION 1: LATEST NEWS & HIGHLIGHTS ================= -->
+    <section id="news" class="py-16 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-gunner-red font-bold text-sm tracking-widest uppercase">News & Updates</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-gunner-navy mt-1">ข่าวสาร & ไฮไลท์ล่าสุด</h2>
+                </div>
+                
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2" id="news-filter-container">
+                    <button class="news-filter-btn active-filter px-4 py-2 rounded-full text-xs font-semibold bg-gunner-red text-white transition-all shadow-sm" data-filter="all">ทั้งหมด</button>
+                    <button class="news-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-slate-600 hover:bg-slate-200 border border-slate-200 transition-all" data-filter="match">รายงานผลแข่งขัน</button>
+                    <button class="news-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-slate-600 hover:bg-slate-200 border border-slate-200 transition-all" data-filter="transfer">ตลาดซื้อขาย</button>
+                    <button class="news-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-slate-600 hover:bg-slate-200 border border-slate-200 transition-all" data-filter="tactics">บทวิเคราะห์แผนการเล่น</button>
+                </div>
+            </div>
+
+            <!-- News Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="news-grid">
+                <!-- News Item 1 -->
+                <article class="news-card bg-white rounded-xl shadow-md overflow-hidden border border-slate-100 hover:shadow-xl transition-all duration-300 flex flex-col" data-category="match">
+                    <div class="relative h-48 bg-slate-800 overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80" alt="News Image" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-gunner-red text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">
+                            รายงานผลแข่งขัน
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs text-slate-400 mb-2 flex items-center gap-2">
+                                <span><i class="fa-regular fa-calendar mr-1"></i> 24 ต.ค. 2026</span>
+                                <span>•</span>
+                                <span><i class="fa-regular fa-clock mr-1"></i> อ่าน 3 นาที</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 leading-snug mb-2 hover:text-gunner-red transition-colors">
+                                ปืนใหญ่อัดยับ 3-0 เก็บ 3 แต้มสำคัญในเอมิเรตส์ สเตเดียม
+                            </h3>
+                            <p class="text-slate-600 text-sm line-clamp-3 mb-4 font-light">
+                                ฟอร์มระดับมาสเตอร์พีซ! อาร์เซนอลเปิดบ้านคุมเกมได้เบ็ดเสร็จ กด 3 ประตูรวดทะยานขึ้นรั้งตำแหน่งผู้นำตารางพรีเมียร์ลีกอย่างสมศักดิ์ศรี
+                            </p>
+                        </div>
+                        <button onclick="openNewsModal(1)" class="inline-flex items-center text-sm font-semibold text-gunner-red hover:text-gunner-crimson group">
+                            อ่านรายละเอียดเพิ่มเติม <i class="fa-solid fa-arrow-right ml-1 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- News Item 2 -->
+                <article class="news-card bg-white rounded-xl shadow-md overflow-hidden border border-slate-100 hover:shadow-xl transition-all duration-300 flex flex-col" data-category="tactics">
+                    <div class="relative h-48 bg-slate-800 overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80" alt="News Image" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-gunner-navy text-gunner-gold text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">
+                            บทวิเคราะห์แผนการเล่น
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs text-slate-400 mb-2 flex items-center gap-2">
+                                <span><i class="fa-regular fa-calendar mr-1"></i> 22 ต.ค. 2026</span>
+                                <span>•</span>
+                                <span><i class="fa-regular fa-clock mr-1"></i> อ่าน 5 นาที</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 leading-snug mb-2 hover:text-gunner-red transition-colors">
+                                เจาะกลยุทธ์ High-Pressing ที่ทำให้คู่แข่งรับมือยากที่สุด
+                            </h3>
+                            <p class="text-slate-600 text-sm line-clamp-3 mb-4 font-light">
+                                วิเคราะห์ระบบการซ้อนตำแหน่งและการบีบเกมสูงอันชาญฉลาด สร้างโอกาสยิงจากแดนบนอย่างมีประสิทธิภาพในฤดูกาลนี้
+                            </p>
+                        </div>
+                        <button onclick="openNewsModal(2)" class="inline-flex items-center text-sm font-semibold text-gunner-red hover:text-gunner-crimson group">
+                            อ่านรายละเอียดเพิ่มเติม <i class="fa-solid fa-arrow-right ml-1 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- News Item 3 -->
+                <article class="news-card bg-white rounded-xl shadow-md overflow-hidden border border-slate-100 hover:shadow-xl transition-all duration-300 flex flex-col" data-category="transfer">
+                    <div class="relative h-48 bg-slate-800 overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=600&q=80" alt="News Image" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-amber-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">
+                            ตลาดซื้อขาย
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs text-slate-400 mb-2 flex items-center gap-2">
+                                <span><i class="fa-regular fa-calendar mr-1"></i> 20 ต.ค. 2026</span>
+                                <span>•</span>
+                                <span><i class="fa-regular fa-clock mr-1"></i> อ่าน 4 นาที</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 leading-snug mb-2 hover:text-gunner-red transition-colors">
+                                ลือหึ่ง! สโมสรเตรียมขยายสัญญาดาวรุ่งตัวเก่งระยะยาว
+                            </h3>
+                            <p class="text-slate-600 text-sm line-clamp-3 mb-4 font-light">
+                                บอร์ดบริหารเดินหน้าเจรจาขยายสัญญาใหม่พร้อมอัปค่าเหนื่อยเพื่อรั้งตัวคีย์แมนสำคัญให้อยู่กับทีมไปอีกหลายปี
+                            </p>
+                        </div>
+                        <button onclick="openNewsModal(3)" class="inline-flex items-center text-sm font-semibold text-gunner-red hover:text-gunner-crimson group">
+                            อ่านรายละเอียดเพิ่มเติม <i class="fa-solid fa-arrow-right ml-1 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= 4. SECTION 2: MATCH SCHEDULE & RESULTS ================= -->
+    <section id="matches" class="py-16 bg-gunner-navy text-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Title -->
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-gunner-gold font-bold text-sm tracking-widest uppercase">Fixtures & Results</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-1">โปรแกรมแข่งขัน & ผลการแข่งขัน</h2>
+                <div class="w-16 h-1 bg-gunner-gold mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <!-- Tab Switcher -->
+            <div class="flex justify-center mb-8">
+                <div class="inline-flex bg-gunner-navyLight p-1.5 rounded-xl border border-white/10">
+                    <button id="tab-upcoming" onclick="switchMatchTab('upcoming')" class="px-6 py-2.5 rounded-lg text-sm font-bold transition-all bg-gunner-red text-white shadow-md">
+                        <i class="fa-regular fa-calendar-check mr-2"></i>นัดถัดไป (Upcoming)
+                    </button>
+                    <button id="tab-results" onclick="switchMatchTab('results')" class="px-6 py-2.5 rounded-lg text-sm font-bold text-slate-300 hover:text-white transition-all">
+                        <i class="fa-solid fa-square-poll-vertical mr-2"></i>ผลการแข่งขัน (Results)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Match Container: Upcoming -->
+            <div id="content-upcoming" class="space-y-4 max-w-4xl mx-auto">
+                <!-- Match Card 1 -->
+                <div class="bg-slate-800/80 hover:bg-slate-800 border border-slate-700/60 rounded-xl p-4 sm:p-6 transition-all flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-3 text-xs text-gunner-gold font-semibold uppercase tracking-wider">
+                        <span class="bg-gunner-navy px-2.5 py-1 rounded border border-gunner-gold/30">Premier League</span>
+                        <span>เสาร์ 28 ต.ค. • 21:00 น.</span>
+                    </div>
+                    
+                    <div class="flex items-center justify-center gap-6 w-full md:w-auto my-2 md:my-0">
+                        <div class="flex items-center gap-3 text-right flex-1 md:flex-none">
+                            <span class="font-bold text-base sm:text-lg">อาร์เซนอล</span>
+                            <div class="w-10 h-10 bg-gunner-red rounded-full flex items-center justify-center text-gunner-gold font-bold text-xs border border-gunner-gold">ARS</div>
+                        </div>
+                        <span class="px-3 py-1 bg-white/10 rounded font-display text-xl text-slate-300 font-bold">VS</span>
+                        <div class="flex items-center gap-3 text-left flex-1 md:flex-none">
+                            <div class="w-10 h-10 bg-red-800 rounded-full flex items-center justify-center text-white font-bold text-xs">MUN</div>
+                            <span class="font-bold text-base sm:text-lg">แมนฯ ยูไนเต็ด</span>
+                        </div>
+                    </div>
+
+                    <div class="text-xs text-slate-400">
+                        <i class="fa-solid fa-location-dot mr-1 text-gunner-gold"></i> เอมิเรตส์ สเตเดียม
+                    </div>
+                </div>
+
+                <!-- Match Card 2 -->
+                <div class="bg-slate-800/80 hover:bg-slate-800 border border-slate-700/60 rounded-xl p-4 sm:p-6 transition-all flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-3 text-xs text-gunner-gold font-semibold uppercase tracking-wider">
+                        <span class="bg-gunner-navy px-2.5 py-1 rounded border border-gunner-gold/30">UCL Group Stage</span>
+                        <span>พุธ 1 พ.ย. • 03:00 น.</span>
+                    </div>
+                    
+                    <div class="flex items-center justify-center gap-6 w-full md:w-auto my-2 md:my-0">
+                        <div class="flex items-center gap-3 text-right flex-1 md:flex-none">
+                            <span class="font-bold text-base sm:text-lg">บาเยิร์น มิวนิค</span>
+                            <div class="w-10 h-10 bg-red-900 rounded-full flex items-center justify-center text-white font-bold text-xs">BAY</div>
+                        </div>
+                        <span class="px-3 py-1 bg-white/10 rounded font-display text-xl text-slate-300 font-bold">VS</span>
+                        <div class="flex items-center gap-3 text-left flex-1 md:flex-none">
+                            <div class="w-10 h-10 bg-gunner-red rounded-full flex items-center justify-center text-gunner-gold font-bold text-xs border border-gunner-gold">ARS</div>
+                            <span class="font-bold text-base sm:text-lg">อาร์เซนอล</span>
+                        </div>
+                    </div>
+
+                    <div class="text-xs text-slate-400">
+                        <i class="fa-solid fa-location-dot mr-1 text-gunner-gold"></i> อัลลิอันซ์ อารีนา
+                    </div>
+                </div>
+            </div>
+
+            <!-- Match Container: Past Results -->
+            <div id="content-results" class="space-y-4 max-w-4xl mx-auto hidden">
+                <!-- Result Card 1 -->
+                <div class="bg-slate-800/80 border border-emerald-500/30 rounded-xl p-4 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-2 text-xs font-semibold uppercase">
+                        <span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 px-2.5 py-1 rounded">ชนะ (Win)</span>
+                        <span class="text-slate-400">20 ต.ค. 2026</span>
+                    </div>
+                    
+                    <div class="flex items-center justify-center gap-6 w-full md:w-auto">
+                        <div class="flex items-center gap-3 text-right flex-1 md:flex-none">
+                            <span class="font-bold text-base sm:text-lg">อาร์เซนอล</span>
+                            <div class="w-10 h-10 bg-gunner-red rounded-full flex items-center justify-center text-gunner-gold font-bold text-xs">ARS</div>
+                        </div>
+                        <div class="px-4 py-1.5 bg-gunner-red rounded-lg font-display text-2xl font-bold text-gunner-gold shadow">
+                            3 - 1
+                        </div>
+                        <div class="flex items-center gap-3 text-left flex-1 md:flex-none">
+                            <div class="w-10 h-10 bg-sky-700 rounded-full flex items-center justify-center text-white font-bold text-xs">MCI</div>
+                            <span class="font-bold text-base sm:text-lg">แมนฯ ซิตี้</span>
+                        </div>
+                    </div>
+
+                    <div class="text-xs text-slate-400">
+                        พรีเมียร์ลีก
+                    </div>
+                </div>
+
+                <!-- Result Card 2 -->
+                <div class="bg-slate-800/80 border border-emerald-500/30 rounded-xl p-4 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-2 text-xs font-semibold uppercase">
+                        <span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 px-2.5 py-1 rounded">ชนะ (Win)</span>
+                        <span class="text-slate-400">15 ต.ค. 2026</span>
+                    </div>
+                    
+                    <div class="flex items-center justify-center gap-6 w-full md:w-auto">
+                        <div class="flex items-center gap-3 text-right flex-1 md:flex-none">
+                            <span class="font-bold text-base sm:text-lg">สเปอร์ส</span>
+                            <div class="w-10 h-10 bg-slate-200 rounded-full flex items-center justify-center text-slate-900 font-bold text-xs">TOT</div>
+                        </div>
+                        <div class="px-4 py-1.5 bg-slate-900 rounded-lg font-display text-2xl font-bold text-white border border-white/20">
+                            0 - 2
+                        </div>
+                        <div class="flex items-center gap-3 text-left flex-1 md:flex-none">
+                            <div class="w-10 h-10 bg-gunner-red rounded-full flex items-center justify-center text-gunner-gold font-bold text-xs">ARS</div>
+                            <span class="font-bold text-base sm:text-lg">อาร์เซนอล</span>
+                        </div>
+                    </div>
+
+                    <div class="text-xs text-slate-400">
+                        พรีเมียร์ลีก
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= 5. SECTION 3: SQUAD & PLAYERS ================= -->
+    <section id="squad" class="py-16 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-gunner-red font-bold text-sm tracking-widest uppercase">First Team Squad</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-gunner-navy mt-1">ขุมกำลังผู้เล่นอาร์เซนอล</h2>
+                <p class="text-slate-600 text-sm mt-2">คลิกที่การ์ดผู้เล่นเพื่อดูสถิติและข้อมูลอย่างละเอียด</p>
+            </div>
+
+            <!-- Position Filter Tabs -->
+            <div class="flex flex-wrap justify-center gap-2 mb-8" id="squad-filter-container">
+                <button class="squad-filter-btn active-squad-filter px-5 py-2 rounded-lg text-xs font-bold bg-gunner-navy text-gunner-gold transition-all" data-pos="all">ทั้งหมด</button>
+                <button class="squad-filter-btn px-5 py-2 rounded-lg text-xs font-bold bg-white text-slate-700 hover:bg-slate-200 transition-all border border-slate-200" data-pos="FW">กองหน้า (FW)</button>
+                <button class="squad-filter-btn px-5 py-2 rounded-lg text-xs font-bold bg-white text-slate-700 hover:bg-slate-200 transition-all border border-slate-200" data-pos="MF">กองกลาง (MF)</button>
+                <button class="squad-filter-btn px-5 py-2 rounded-lg text-xs font-bold bg-white text-slate-700 hover:bg-slate-200 transition-all border border-slate-200" data-pos="DF">กองหลัง (DF)</button>
+                <button class="squad-filter-btn px-5 py-2 rounded-lg text-xs font-bold bg-white text-slate-700 hover:bg-slate-200 transition-all border border-slate-200" data-pos="GK">ผู้รักษาประตู (GK)</button>
+            </div>
+
+            <!-- Player Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="squad-grid">
+                <!-- Player 1: Saka -->
+                <div class="player-card bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden cursor-pointer hover:-translate-y-2 hover:shadow-2xl transition-all duration-300" data-pos="FW" onclick="openPlayerModal('Bukayo Saka', '7', 'กองหน้า / ปีกขวา', 'อังกฤษ', '22', '12', '8', 'https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=500&q=80')">
+                    <div class="relative bg-gradient-to-t from-gunner-navy to-slate-800 h-64 overflow-hidden flex items-end justify-center">
+                        <span class="absolute top-3 left-4 text-5xl font-display font-bold text-gunner-gold/30">#7</span>
+                        <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=500&q=80" alt="Saka" class="h-56 object-cover rounded-t-xl transition-transform hover:scale-105">
+                        <div class="absolute top-3 right-3 bg-gunner-red text-white text-[10px] font-bold px-2 py-0.5 rounded">FW</div>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-bold text-lg text-gunner-navy">Bukayo Saka</h3>
+                        <p class="text-xs text-gunner-gold font-semibold uppercase tracking-wider mt-0.5">บูคาโย ซากา</p>
+                        <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs text-slate-600">
+                            <div><span class="block font-bold text-gunner-red text-base">12</span> ประตู</div>
+                            <div><span class="block font-bold text-gunner-navy text-base">8</span> แอสซิสต์</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Player 2: Odegaard -->
+                <div class="player-card bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden cursor-pointer hover:-translate-y-2 hover:shadow-2xl transition-all duration-300" data-pos="MF" onclick="openPlayerModal('Martin Ødegaard', '8', 'กองกลางตัวรุก (กัปตันทีม)', 'นอร์เวย์', '25', '9', '11', 'https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?auto=format&fit=crop&w=500&q=80')">
+                    <div class="relative bg-gradient-to-t from-gunner-navy to-slate-800 h-64 overflow-hidden flex items-end justify-center">
+                        <span class="absolute top-3 left-4 text-5xl font-display font-bold text-gunner-gold/30">#8</span>
+                        <img src="https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?auto=format&fit=crop&w=500&q=80" alt="Odegaard" class="h-56 object-cover rounded-t-xl transition-transform hover:scale-105">
+                        <div class="absolute top-3 right-3 bg-gunner-navy text-gunner-gold text-[10px] font-bold px-2 py-0.5 rounded border border-gunner-gold">MF</div>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-bold text-lg text-gunner-navy">Martin Ødegaard</h3>
+                        <p class="text-xs text-gunner-gold font-semibold uppercase tracking-wider mt-0.5">มาร์ติน โอเดการ์ด</p>
+                        <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs text-slate-600">
+                            <div><span class="block font-bold text-gunner-red text-base">9</span> ประตู</div>
+                            <div><span class="block font-bold text-gunner-navy text-base">11</span> แอสซิสต์</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Player 3: Saliba -->
+                <div class="player-card bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden cursor-pointer hover:-translate-y-2 hover:shadow-2xl transition-all duration-300" data-pos="DF" onclick="openPlayerModal('William Saliba', '2', 'กองหลังตัวกลาง', 'ฝรั่งเศส', '23', '2', '1', 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=500&q=80')">
+                    <div class="relative bg-gradient-to-t from-gunner-navy to-slate-800 h-64 overflow-hidden flex items-end justify-center">
+                        <span class="absolute top-3 left-4 text-5xl font-display font-bold text-gunner-gold/30">#2</span>
+                        <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=500&q=80" alt="Saliba" class="h-56 object-cover rounded-t-xl transition-transform hover:scale-105">
+                        <div class="absolute top-3 right-3 bg-slate-700 text-white text-[10px] font-bold px-2 py-0.5 rounded">DF</div>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-bold text-lg text-gunner-navy">William Saliba</h3>
+                        <p class="text-xs text-gunner-gold font-semibold uppercase tracking-wider mt-0.5">วิลเลียม ซาลิบา</p>
+                        <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs text-slate-600">
+                            <div><span class="block font-bold text-gunner-red text-base">28</span> นัดลงเล่น</div>
+                            <div><span class="block font-bold text-gunner-navy text-base">14</span> คลีนชีต</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Player 4: Raya -->
+                <div class="player-card bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden cursor-pointer hover:-translate-y-2 hover:shadow-2xl transition-all duration-300" data-pos="GK" onclick="openPlayerModal('David Raya', '22', 'ผู้รักษาประตู', 'สเปน', '28', '0', '0', 'https://images.unsplash.com/photo-1560272564-6695207442b0?auto=format&fit=crop&w=500&q=80')">
+                    <div class="relative bg-gradient-to-t from-gunner-navy to-slate-800 h-64 overflow-hidden flex items-end justify-center">
+                        <span class="absolute top-3 left-4 text-5xl font-display font-bold text-gunner-gold/30">#22</span>
+                        <img src="https://images.unsplash.com/photo-1560272564-6695207442b0?auto=format&fit=crop&w=500&q=80" alt="Raya" class="h-56 object-cover rounded-t-xl transition-transform hover:scale-105">
+                        <div class="absolute top-3 right-3 bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">GK</div>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-bold text-lg text-gunner-navy">David Raya</h3>
+                        <p class="text-xs text-gunner-gold font-semibold uppercase tracking-wider mt-0.5">ดาบิด รายา</p>
+                        <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs text-slate-600">
+                            <div><span class="block font-bold text-gunner-red text-base">16</span> คลีนชีต</div>
+                            <div><span class="block font-bold text-gunner-navy text-base">78%</span> เซฟสำเร็จ</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= 6. SECTION 4: STATS & ANALYTICS ================= -->
+    <section id="stats" class="py-16 bg-gradient-to-b from-gunner-navy via-slate-900 to-gunner-navy text-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-gunner-gold font-bold text-sm tracking-widest uppercase">Team Performance</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-1">สถิติ & บทวิเคราะห์รวมประจำฤดูกาล</h2>
+                <p class="text-slate-300 text-sm mt-2">ข้อมูลเชิงลึกการทำงานของทีมในศึกพรีเมียร์ลีก</p>
+            </div>
+
+            <!-- Stats Counters Cards Grid -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center backdrop-blur-md hover:border-gunner-gold/50 transition-all">
+                    <div class="w-12 h-12 bg-gunner-red/40 rounded-full flex items-center justify-center mx-auto mb-3 text-gunner-gold">
+                        <i class="fa-solid fa-futbol text-2xl"></i>
+                    </div>
+                    <div class="text-4xl font-display font-bold text-gunner-gold">68</div>
+                    <p class="text-xs text-slate-300 mt-1 uppercase font-semibold">ประตูทั้งหมดที่ยิงได้</p>
+                </div>
+
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center backdrop-blur-md hover:border-gunner-gold/50 transition-all">
+                    <div class="w-12 h-12 bg-gunner-red/40 rounded-full flex items-center justify-center mx-auto mb-3 text-gunner-gold">
+                        <i class="fa-solid fa-shield-halved text-2xl"></i>
+                    </div>
+                    <div class="text-4xl font-display font-bold text-emerald-400">16</div>
+                    <p class="text-xs text-slate-300 mt-1 uppercase font-semibold">คลีนชีต (ไม่เสียประตู)</p>
+                </div>
+
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center backdrop-blur-md hover:border-gunner-gold/50 transition-all">
+                    <div class="w-12 h-12 bg-gunner-red/40 rounded-full flex items-center justify-center mx-auto mb-3 text-gunner-gold">
+                        <i class="fa-solid fa-chart-pie text-2xl"></i>
+                    </div>
+                    <div class="text-4xl font-display font-bold text-sky-400">62.4%</div>
+                    <p class="text-xs text-slate-300 mt-1 uppercase font-semibold">อัตราการครองบอลเฉลี่ย</p>
+                </div>
+
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center backdrop-blur-md hover:border-gunner-gold/50 transition-all">
+                    <div class="w-12 h-12 bg-gunner-red/40 rounded-full flex items-center justify-center mx-auto mb-3 text-gunner-gold">
+                        <i class="fa-solid fa-bullseye text-2xl"></i>
+                    </div>
+                    <div class="text-4xl font-display font-bold text-amber-400">88.5%</div>
+                    <p class="text-xs text-slate-300 mt-1 uppercase font-semibold">การส่งบอลแม่นยำ</p>
+                </div>
+            </div>
+
+            <!-- Detailed Visual Skill/Tactics Bar -->
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-8 backdrop-blur-md max-w-4xl mx-auto">
+                <h3 class="text-lg font-bold text-white mb-6 flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-gunner-gold"></i> ประสิทธิภาพด้านยุทธศาสตร์การเล่น
+                </h3>
+                
+                <div class="space-y-5">
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span>เกมรุกและการสร้างโอกาสยิง (Attacking Efficiency)</span>
+                            <span class="text-gunner-gold">92%</span>
+                        </div>
+                        <div class="w-full bg-slate-700 h-2.5 rounded-full overflow-hidden">
+                            <div class="bg-gradient-to-r from-gunner-red to-gunner-gold h-full rounded-full" style="width: 92%"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span>วินัยในเกมรับและการป้องกันประตู (Defensive Solidity)</span>
+                            <span class="text-emerald-400">95%</span>
+                        </div>
+                        <div class="w-full bg-slate-700 h-2.5 rounded-full overflow-hidden">
+                            <div class="bg-emerald-500 h-full rounded-full" style="width: 95%"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span>การกดดันแย่งบอลแดนบน (High Pressing Efficiency)</span>
+                            <span class="text-sky-400">88%</span>
+                        </div>
+                        <div class="w-full bg-slate-700 h-2.5 rounded-full overflow-hidden">
+                            <div class="bg-sky-400 h-full rounded-full" style="width: 88%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= 7. SECTION 5: DEVELOPER CONTACT & SUB-MENU ================= -->
+    <section id="developer" class="py-16 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left Column: Dev Profile Brief -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-gunner-navy to-slate-900 text-white rounded-2xl p-8 shadow-xl border border-gunner-gold/30">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-20 h-20 rounded-full bg-gunner-red p-1 border-2 border-gunner-gold overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Developer Avatar" class="w-full h-full object-cover rounded-full">
+                        </div>
+                        <div>
+                            <span class="text-xs text-gunner-gold uppercase font-bold tracking-wider">Lead Full-Stack Developer</span>
+                            <h3 class="text-2xl font-bold text-white">คุณพัฒนพงษ์ วงศ์ดี</h3>
+                            <p class="text-xs text-slate-300">UX/UI Specialist & Web Architect</p>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6 font-light">
+                        ผู้เชี่ยวชาญด้านการพัฒนาเว็บแอปพลิเคชัน ออกแบบตามหลัก User Experience (UX) และ User Interface (UI) ให้มีสไตล์สวยงาม ใช้งานง่าย รวดเร็ว และรองรับอุปกรณ์ทุกรูปแบบ
+                    </p>
+
+                    <!-- Tech Stack Tags -->
+                    <div class="mb-6">
+                        <h4 class="text-xs font-semibold text-gunner-gold uppercase tracking-wider mb-2">Tech Stack ที่ใช้พัฒนา</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-white/10 text-xs px-3 py-1 rounded-full border border-white/10">HTML5 / CSS3</span>
+                            <span class="bg-white/10 text-xs px-3 py-1 rounded-full border border-white/10">Tailwind CSS</span>
+                            <span class="bg-white/10 text-xs px-3 py-1 rounded-full border border-white/10">Vanilla JS</span>
+                            <span class="bg-white/10 text-xs px-3 py-1 rounded-full border border-white/10">UX/UI Design</span>
+                        </div>
+                    </div>
+
+                    <!-- Developer Sub-Menu Links / Actions -->
+                    <div class="border-t border-white/10 pt-6 space-y-3">
+                        <h4 class="text-xs font-semibold text-gunner-gold uppercase tracking-wider mb-2">เมนูย่อยเกี่ยวกับผู้พัฒนา</h4>
+                        
+                        <button onclick="openDevSubMenuModal('portfolio')" class="w-full flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-gunner-red transition-all border border-white/10 text-sm font-medium text-left">
+                            <span><i class="fa-solid fa-briefcase text-gunner-gold mr-2.5"></i> ผลงานเด่นย้อนหลัง (Portfolio)</span>
+                            <i class="fa-solid fa-angle-right text-slate-400"></i>
+                        </button>
+
+                        <button onclick="openDevSubMenuModal('experience')" class="w-full flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-gunner-red transition-all border border-white/10 text-sm font-medium text-left">
+                            <span><i class="fa-solid fa-user-graduate text-gunner-gold mr-2.5"></i> ประวัติและประสบการณ์ทำงาน</span>
+                            <i class="fa-solid fa-angle-right text-slate-400"></i>
+                        </button>
+
+                        <button onclick="openDevSubMenuModal('socials')" class="w-full flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-gunner-red transition-all border border-white/10 text-sm font-medium text-left">
+                            <span><i class="fa-solid fa-share-nodes text-gunner-gold mr-2.5"></i> ช่องทางโซเชียลมีเดีย & GitHub</span>
+                            <i class="fa-solid fa-angle-right text-slate-400"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Contact Form -->
+                <div class="lg:col-span-7 bg-slate-50 p-8 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="mb-6">
+                        <span class="text-gunner-red font-bold text-sm tracking-widest uppercase">Get In Touch</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-gunner-navy mt-1">ส่งข้อความติดต่อผู้พัฒนา</h2>
+                        <p class="text-slate-600 text-sm mt-1">หากต้องการสอบถามข้อมูล ออกแบบเว็บไซต์ หรือติดต่องาน พิมพ์ข้อความได้ที่นี่</p>
+                    </div>
+
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">ชื่อ-นามสกุล *</label>
+                                <input type="text" required placeholder="กรอกชื่อของคุณ" class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-gunner-red focus:border-transparent outline-none text-sm transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">อีเมล *</label>
+                                <input type="email" required placeholder="yourname@example.com" class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-gunner-red focus:border-transparent outline-none text-sm transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">หัวข้อเรื่อง</label>
+                            <input type="text" placeholder="เช่น ติดต่อสอบถามพัฒนาเว็บไซต์" class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-gunner-red focus:border-transparent outline-none text-sm transition-all">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">ข้อความ *</label>
+                            <textarea required rows="4" placeholder="พิมพ์รายละเอียดข้อความที่ต้องการส่ง..." class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-gunner-red focus:border-transparent outline-none text-sm transition-all"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-lg bg-gunner-red hover:bg-gunner-crimson text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i> ส่งข้อความทันที
+                        </button>
+                    </form>
+
+                    <!-- Alert message box inside HTML (No JS Alert) -->
+                    <div id="form-alert" class="hidden mt-4 p-4 rounded-lg bg-emerald-100 border border-emerald-300 text-emerald-800 text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>
+                        <span>ส่งข้อความสำเร็จ! ขอบคุณสำหรับความสนใจ ทางทีมงานจะติดต่อกลับโดยเร็วที่สุด</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= 8. FOOTER ================= -->
+    <footer class="bg-gunner-navy text-white border-t border-gunner-gold/30 pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                
+                <!-- Brand Info -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 bg-gunner-red rounded-full flex items-center justify-center border border-gunner-gold">
+                            <i class="fa-solid fa-shield-halved text-gunner-gold text-lg"></i>
+                        </div>
+                        <span class="font-display text-2xl font-bold tracking-wider text-white">GUNNERS NATION</span>
+                    </div>
+                    <p class="text-slate-400 text-sm max-w-sm font-light">
+                        เว็บไซต์รวมข้อมูลข่าวสาร ไฮไลท์การแข่งขัน สถิติ และคอมมูนิตี้สำหรับแฟนบอลปืนใหญ่ อาร์เซนอล ออกแบบและพัฒนาตามมาตรฐาน UX/UI
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-gunner-gold text-sm font-bold uppercase tracking-wider mb-3">ลิงก์ด่วน</h4>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li><a href="#hero" class="hover:text-gunner-gold transition-colors">หน้าแรก</a></li>
+                        <li><a href="#news" class="hover:text-gunner-gold transition-colors">ข่าวสารล่าสุด</a></li>
+                        <li><a href="#matches" class="hover:text-gunner-gold transition-colors">ตารางแข่งขัน</a></li>
+                        <li><a href="#squad" class="hover:text-gunner-gold transition-colors">รายชื่อนักเตะ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Socials -->
+                <div>
+                    <h4 class="text-gunner-gold text-sm font-bold uppercase tracking-wider mb-3">ติดตามข่าวสาร</h4>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-gunner-red text-white flex items-center justify-center transition-all"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-gunner-red text-white flex items-center justify-center transition-all"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-gunner-red text-white flex items-center justify-center transition-all"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-gunner-red text-white flex items-center justify-center transition-all"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-2">
+                <p>© 2026 GUNNERS NATION - Designed & Developed with Excellence.</p>
+                <p>Arsenal Color Theme: Deep Burgundy Red & Gold Accent</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ================= MODALS & POPUPS ================= -->
+
+    <!-- Generic Modal Backdrop -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 transition-opacity">
+        
+        <!-- Modal 1: News Detail Modal -->
+        <div id="news-modal" class="modal-content hidden bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 transform transition-transform">
+            <div class="bg-gunner-navy text-white px-6 py-4 flex justify-between items-center border-b border-gunner-gold/30">
+                <h3 class="font-bold text-lg text-gunner-gold" id="news-modal-title">หัวข้อข่าวสาร</h3>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-6 max-h-[75vh] overflow-y-auto space-y-4 text-slate-700 text-sm leading-relaxed" id="news-modal-body">
+                <!-- Dynamic Content Loaded via JS -->
+            </div>
+            <div class="bg-slate-100 px-6 py-3 text-right">
+                <button onclick="closeModal()" class="px-5 py-2 bg-gunner-red text-white text-xs font-semibold rounded-lg hover:bg-gunner-crimson">ปิดหน้าต่าง</button>
+            </div>
+        </div>
+
+        <!-- Modal 2: Player Stats Modal -->
+        <div id="player-modal" class="modal-content hidden bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div class="relative bg-gradient-to-r from-gunner-navy to-slate-900 text-white p-6">
+                <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+                <div class="flex items-center gap-4">
+                    <img id="player-modal-img" src="" alt="Player" class="w-20 h-20 rounded-full object-cover border-2 border-gunner-gold">
+                    <div>
+                        <span id="player-modal-number" class="text-xs bg-gunner-gold text-gunner-navy px-2 py-0.5 rounded font-bold">#00</span>
+                        <h3 id="player-modal-name" class="text-2xl font-bold mt-1">ชื่อนักเตะ</h3>
+                        <p id="player-modal-pos" class="text-xs text-slate-300">ตำแหน่ง</p>
+                    </div>
+                </div>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="grid grid-cols-2 gap-3 text-center">
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <span class="text-xs text-slate-500 uppercase">สัญชาติ</span>
+                        <p id="player-modal-nat" class="font-bold text-gunner-navy text-sm mt-0.5">-</p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <span class="text-xs text-slate-500 uppercase">อายุ</span>
+                        <p id="player-modal-age" class="font-bold text-gunner-navy text-sm mt-0.5">- ปี</p>
+                    </div>
+                </div>
+
+                <div class="border-t border-slate-100 pt-3">
+                    <h4 class="text-xs font-bold text-slate-700 uppercase mb-3">สถิติรวมฤดูกาลนี้</h4>
+                    <div class="grid grid-cols-2 gap-3 text-center">
+                        <div class="bg-red-50 p-3 rounded-xl border border-red-100">
+                            <span id="player-modal-stat1-label" class="text-xs text-gunner-red font-semibold">ประตูยิงได้</span>
+                            <p id="player-modal-stat1" class="text-2xl font-bold text-gunner-red">0</p>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-xl border border-blue-100">
+                            <span id="player-modal-stat2-label" class="text-xs text-gunner-navy font-semibold">แอสซิสต์</span>
+                            <p id="player-modal-stat2" class="text-2xl font-bold text-gunner-navy">0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-slate-100 px-6 py-3 text-right">
+                <button onclick="closeModal()" class="px-5 py-2 bg-gunner-navy text-white text-xs font-semibold rounded-lg hover:bg-slate-800">ปิด</button>
+            </div>
+        </div>
+
+        <!-- Modal 3: Developer Sub-Menu Detail Modal -->
+        <div id="dev-modal" class="modal-content hidden bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div class="bg-gunner-navy text-white px-6 py-4 flex justify-between items-center border-b border-gunner-gold/30">
+                <h3 class="font-bold text-lg text-gunner-gold" id="dev-modal-title">ข้อมูลเมนูย่อยผู้พัฒนา</h3>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-6 text-slate-700 text-sm leading-relaxed" id="dev-modal-body">
+                <!-- Dynamic Content Loaded via JS -->
+            </div>
+            <div class="bg-slate-100 px-6 py-3 text-right">
+                <button onclick="closeModal()" class="px-5 py-2 bg-gunner-red text-white text-xs font-semibold rounded-lg hover:bg-gunner-crimson">ตกลง</button>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // ---------------- 1. Mobile Menu Toggle ----------------
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // ---------------- 2. News Filterable Cards System ----------------
+        const newsFilterBtns = document.querySelectorAll('.news-filter-btn');
+        const newsCards = document.querySelectorAll('.news-card');
+
+        newsFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active styling
+                newsFilterBtns.forEach(b => {
+                    b.classList.remove('bg-gunner-red', 'text-white', 'active-filter');
+                    b.classList.add('bg-white', 'text-slate-600');
+                });
+                // Add active styling to clicked button
+                btn.classList.add('bg-gunner-red', 'text-white', 'active-filter');
+                btn.classList.remove('bg-white', 'text-slate-600');
+
+                const filter = btn.getAttribute('data-filter');
+
+                newsCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // ---------------- 3. Match Tab Switcher ----------------
+        function switchMatchTab(tab) {
+            const tabUpcoming = document.getElementById('tab-upcoming');
+            const tabResults = document.getElementById('tab-results');
+            const contentUpcoming = document.getElementById('content-upcoming');
+            const contentResults = document.getElementById('content-results');
+
+            if (tab === 'upcoming') {
+                tabUpcoming.className = 'px-6 py-2.5 rounded-lg text-sm font-bold transition-all bg-gunner-red text-white shadow-md';
+                tabResults.className = 'px-6 py-2.5 rounded-lg text-sm font-bold text-slate-300 hover:text-white transition-all';
+                contentUpcoming.classList.remove('hidden');
+                contentResults.classList.add('hidden');
+            } else {
+                tabResults.className = 'px-6 py-2.5 rounded-lg text-sm font-bold transition-all bg-gunner-red text-white shadow-md';
+                tabUpcoming.className = 'px-6 py-2.5 rounded-lg text-sm font-bold text-slate-300 hover:text-white transition-all';
+                contentResults.classList.remove('hidden');
+                contentUpcoming.classList.add('hidden');
+            }
+        }
+
+        // ---------------- 4. Squad Position Filter ----------------
+        const squadFilterBtns = document.querySelectorAll('.squad-filter-btn');
+        const playerCards = document.querySelectorAll('.player-card');
+
+        squadFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                squadFilterBtns.forEach(b => {
+                    b.classList.remove('bg-gunner-navy', 'text-gunner-gold');
+                    b.classList.add('bg-white', 'text-slate-700');
+                });
+                btn.classList.add('bg-gunner-navy', 'text-gunner-gold');
+                btn.classList.remove('bg-white', 'text-slate-700');
+
+                const pos = btn.getAttribute('data-pos');
+
+                playerCards.forEach(card => {
+                    if (pos === 'all' || card.getAttribute('data-pos') === pos) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // ---------------- 5. Modal System Handlers ----------------
+        const backdrop = document.getElementById('modal-backdrop');
+        const newsModal = document.getElementById('news-modal');
+        const playerModal = document.getElementById('player-modal');
+        const devModal = document.getElementById('dev-modal');
+
+        function closeModal() {
+            backdrop.classList.add('hidden');
+            newsModal.classList.add('hidden');
+            playerModal.classList.add('hidden');
+            devModal.classList.add('hidden');
+        }
+
+        // Close modal when clicking on backdrop
+        backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) {
+                closeModal();
+            }
+        });
+
+        // Open News Modal Content
+        function openNewsModal(id) {
+            const newsTitle = document.getElementById('news-modal-title');
+            const newsBody = document.getElementById('news-modal-body');
+
+            if (id === 1) {
+                newsTitle.innerText = "ปืนใหญ่อัดยับ 3-0 เก็บ 3 แต้มสำคัญ";
+                newsBody.innerHTML = `
+                    <p class="font-bold text-gunner-red">การแข่งขันพรีเมียร์ลีก นัดล่าสุด ณ สนามเอมิเรตส์ สเตเดียม</p>
+                    <p>อาร์เซนอลเปิดบ้านต้อนรับการมาเยือนด้วยรูปเกมที่เหนือกว่าอย่างเห็นได้ชัด การผ่านบอลสั้นยาวสลับกันอย่างแม่นยำสร้างปัญหาให้แดนหลังคู่แข่งตลอด 90 นาที</p>
+                    <p>ประตูแรกเกิดขึ้นในนาทีที่ 24 จากการยิงปั่นโค้งสุดสวยของปีกตัวเก่ง ก่อนที่ช่วงครึ่งหลังทีมจะมาได้อีก 2 ประตูรวด ยืนยันชัยชนะเด็ดขาด เก็บ 3 คะแนนเต็มทะยานรั้งจ่าฝูงต่อไป</p>
+                `;
+            } else if (id === 2) {
+                newsTitle.innerText = "เจาะกลยุทธ์ High-Pressing ของอาร์เซนอล";
+                newsBody.innerHTML = `
+                    <p class="font-bold text-gunner-navy">เจาะลึกเทคนิคการบีบพื้นที่แดนบนแบบเข้มข้น</p>
+                    <p>ในฤดูกาลนี้ ทีมงานผู้ฝึกสอนได้ปรับปรุงโครงสร้างการเพรสซิ่งเมื่อเสียบอล โดยเน้นการปิดช่องทางการจ่ายบอลของมิดฟิลด์คู่แข่งทันทีภายใน 5 วินาที</p>
+                    <p>ผลลัพธ์คือ สโมสรสามารถตัดบอลในแดนอันตรายได้เฉลี่ยถึง 8.4 ครั้งต่อเกม นำไปสู่การสร้างโอกาสยิงประตูที่มีประสิทธิภาพสูงสุดในลีก</p>
+                `;
+            } else if (id === 3) {
+                newsTitle.innerText = "ข่าวสัญญาใหม่นักเตะคีย์แมน";
+                newsBody.innerHTML = `
+                    <p class="font-bold text-amber-600">สโมสรเตรียมแถลงข่าวขยายสัญญาระยะยาว</p>
+                    <p>เพื่อความมั่นคงของสโมสรในระยะยาว บอร์ดบริหารบรรลุข้อตกลงในการต่อสัญญาฉบับใหม่กับผู้เล่นแกนหลักเรียบร้อยแล้ว โดยสัญญามีระยะเวลาถึงปี 2031 พร้อมเงื่อนไขพิเศษเพิ่มเติม</p>
+                `;
+            }
+
+            backdrop.classList.remove('hidden');
+            newsModal.classList.remove('hidden');
+        }
+
+        // Open Player Stats Modal
+        function openPlayerModal(name, num, pos, nat, age, stat1, stat2, img) {
+            document.getElementById('player-modal-name').innerText = name;
+            document.getElementById('player-modal-number').innerText = '#' + num;
+            document.getElementById('player-modal-pos').innerText = pos;
+            document.getElementById('player-modal-nat').innerText = nat;
+            document.getElementById('player-modal-age').innerText = age + " ปี";
+            document.getElementById('player-modal-stat1').innerText = stat1;
+            document.getElementById('player-modal-stat2').innerText = stat2;
+            document.getElementById('player-modal-img').src = img;
+
+            // Adjust labels if GK
+            if(pos.includes('ผู้รักษาประตู')) {
+                document.getElementById('player-modal-stat1-label').innerText = "คลีนชีต";
+                document.getElementById('player-modal-stat2-label').innerText = "เปอร์เซ็นต์เซฟ";
+            } else if(pos.includes('กองหลัง')) {
+                document.getElementById('player-modal-stat1-label').innerText = "นัดลงเล่น";
+                document.getElementById('player-modal-stat2-label').innerText = "คลีนชีตทีม";
+            } else {
+                document.getElementById('player-modal-stat1-label').innerText = "ประตูยิงได้";
+                document.getElementById('player-modal-stat2-label').innerText = "แอสซิสต์";
+            }
+
+            backdrop.classList.remove('hidden');
+            playerModal.classList.remove('hidden');
+        }
+
+        // Open Developer Sub-menu Modals
+        function openDevSubMenuModal(type) {
+            const devTitle = document.getElementById('dev-modal-title');
+            const devBody = document.getElementById('dev-modal-body');
+
+            if (type === 'portfolio') {
+                devTitle.innerText = "ผลงานเด่นย้อนหลัง (Portfolio)";
+                devBody.innerHTML = `
+                    <ul class="space-y-3">
+                        <li class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                            <strong class="text-gunner-navy block">1. E-Commerce Sports Store Application</strong>
+                            <span class="text-xs text-slate-500">ระบบร้านค้าออนไลน์สินค้ากีฬาพร้อมระบบชำระเงินและจัดการสต็อก</span>
+                        </li>
+                        <li class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                            <strong class="text-gunner-navy block">2. Live Football Analytics Dashboard</strong>
+                            <span class="text-xs text-slate-500">แดชบอร์ดแสดงผลสถิติฟุตบอลแบบ Real-time พร้อมกราฟเปรียบเทียบ</span>
+                        </li>
+                        <li class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                            <strong class="text-gunner-navy block">3. Club Membership & Ticketing System</strong>
+                            <span class="text-xs text-slate-500">เว็บแอปจองตั๋วเข้าชมฟุตบอลและสมัครสมาชิกแฟนคลับ</span>
+                        </li>
+                    </ul>
+                `;
+            } else if (type === 'experience') {
+                devTitle.innerText = "ประวัติและประสบการณ์ทำงาน";
+                devBody.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="border-l-2 border-gunner-red pl-4">
+                            <h4 class="font-bold text-gunner-navy">Senior Front-End Developer & UX Specialist</h4>
+                            <span class="text-xs text-slate-400">2022 - ปัจจุบัน</span>
+                            <p class="text-xs text-slate-600 mt-1">ออกแบบและพัฒนาสถาปัตยกรรมเว็บแอปพลิเคชัน SPA ที่เน้นความเร็ว ความสวยงาม และ Accessibility</p>
+                        </div>
+                        <div class="border-l-2 border-gunner-gold pl-4">
+                            <h4 class="font-bold text-gunner-navy">UI/UX Web Designer</h4>
+                            <span class="text-xs text-slate-400">2019 - 2022</span>
+                            <p class="text-xs text-slate-600 mt-1">ออกแบบ Wireframe, Prototype และ Design System สำหรับองค์กรขนาดใหญ่</p>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'socials') {
+                devTitle.innerText = "ช่องทางโซเชียลมีเดีย & ติดต่อ";
+                devBody.innerHTML = `
+                    <p class="mb-4">สามารถติดตามผลงานซอร์สโค้ด และพูดคุยสอบถามได้ทางช่องทางด้านล่างนี้:</p>
+                    <div class="space-y-2">
+                        <a href="#" class="flex items-center gap-3 p-3 bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-800 transition-all font-semibold">
+                            <i class="fa-brands fa-github text-xl text-slate-900"></i> GitHub: github.com/dev-gunner-spec
+                        </a>
+                        <a href="#" class="flex items-center gap-3 p-3 bg-blue-50 hover:bg-blue-100 rounded-lg text-blue-900 transition-all font-semibold">
+                            <i class="fa-brands fa-linkedin text-xl text-blue-700"></i> LinkedIn: linkedin.com/in/dev-profile
+                        </a>
+                        <a href="#" class="flex items-center gap-3 p-3 bg-sky-50 hover:bg-sky-100 rounded-lg text-sky-900 transition-all font-semibold">
+                            <i class="fa-brands fa-x-twitter text-xl text-sky-600"></i> Twitter/X: @dev_arsenal_fan
+                        </a>
+                    </div>
+                `;
+            }
+
+            backdrop.classList.remove('hidden');
+            devModal.classList.remove('hidden');
+        }
+
+        // Quick Preview Match Highlight Modal
+        function openMatchDetailsModal() {
+            const devTitle = document.getElementById('dev-modal-title');
+            const devBody = document.getElementById('dev-modal-body');
+
+            devTitle.innerText = "วิเคราะห์เจาะลึกนัดสำคัญ: อาร์เซนอล vs เชลซี";
+            devBody.innerHTML = `
+                <div class="space-y-3">
+                    <p class="font-bold text-gunner-red">สภาพความพร้อมของทีมล่าสุด:</p>
+                    <p class="text-xs leading-relaxed">อาร์เซนอลอยู่ในช่วงฟอร์มแกร่ง ขุมกำลังหลักอยู่ครบสมบูรณ์ คาดว่าจะใช้ระบบ 4-3-3 โดยเน้นการครองบอลและเจาะทำทางจากริมเส้นซ้ายขวา</p>
+                    <div class="bg-slate-100 p-3 rounded-lg text-xs font-semibold text-slate-700">
+                        🔑 คีย์แมนสำคัญประจำแมตช์: บูคาโย ซากา (เป้าหมายสร้างโอกาสยิงฝั่งขวา)
+                    </div>
+                </div>
+            `;
+
+            backdrop.classList.remove('hidden');
+            devModal.classList.remove('hidden');
+        }
+
+        // ---------------- 6. Contact Form Submission ----------------
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const alertBox = document.getElementById('form-alert');
+            const form = document.getElementById('contact-form');
+
+            alertBox.classList.remove('hidden');
+            form.reset();
+
+            setTimeout(() => {
+                alertBox.classList.add('hidden');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
